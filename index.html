@@ -183,7 +183,7 @@ table.bang{border-collapse:separate;border-spacing:0;font-size:13.5px;min-width:
 </head>
 <body>
 <header class="dau"><div class="dau-in">
-  <a class="logo" href="#"><i><img src="icon/logo.svg" alt=""></i><span><b>Phiếu bài tập Online</b><small>CÔ NGUYỄN THỊ BÍCH · LỚP 3</small></span></a>
+  <a class="logo" href="#"><i><img src="icon/logo.svg" alt=""></i><span><b>Phiếu bài tập Online</b><small>CÔ NGUYỄN THỊ BÍCH · LỚP 2</small></span></a>
   <nav class="dh">
     <a href="#" data-v="phieu"><img class="ic" src="icon/sach.png" alt=""> Phiếu bài tập</a>
     <a href="#ketqua" data-v="ketqua"><img class="ic" src="icon/kq.png" alt=""> Kết quả</a>
@@ -192,7 +192,7 @@ table.bang{border-collapse:separate;border-spacing:0;font-size:13.5px;min-width:
 </div></header>
 <main id="noiDung"></main>
 <div class="chan">Phiếu bài tập Online · Học sinh mở link phiếu, nhập họ tên và lớp rồi làm bài – kết quả tự về file báo cáo của cô.</div>
-<script src="du_lieu.js?v=2"></script>
+<script src="du_lieu.js?v=1"></script>
 <script>
 'use strict';
 const GOC = './';
@@ -216,13 +216,13 @@ const maNho = () => { if (MA_SAN) return MA_SAN; try { return localStorage.getIt
 function theGv() {
   return `<section class="the-gv"><img class="anh-gv" src="icon/avatar.jpg" alt="Ảnh giáo viên">
     <div class="tt-gv"><b>${esc(THE.ten)}</b><span>${esc(THE.truong)} · ${esc(THE.lop)}</span><span>${esc(THE.mail)} · ${esc(THE.sdt)}</span></div>
-    <p class="ghi-gv">Bộ phiếu mới của cô đang được chuẩn bị. Kết quả các bài đã làm vẫn xem ở tab <b>Kết quả</b>.</p></section>`;
+    <p class="ghi-gv">Bấm <b>Sao chép link</b> rồi gửi vào nhóm Zalo lớp. Học sinh mở link, nhập họ tên, lớp và làm bài; điểm tự về file báo cáo của cô.</p></section>`;
 }
 
 // ---------- màn chọn môn ----------
 function veTrangChu() {
   $('#noiDung').innerHTML = theGv() + `
-    <h2 class="cap"><img class="ic" src="icon/sach.png" alt=""> Bộ phiếu của cô </h2>${MON.length ? "" : `<div class="cho" style="font-size:18px"><b>Tự nhiên và Xã hội 2</b> đang được chuẩn bị.</div>`}
+    <h2 class="cap"><img class="ic" src="icon/sach.png" alt=""> Bộ phiếu của cô <span>${MON.length} bộ</span></h2>
     <div class="luoi">${MON.map(m => `<a class="mon" href="#mon/${m.ma}"><div class="hinh">${hinh(m)}</div><b>${esc(m.ten)}</b>
       <small><span class="nhan n-mo"><img class="ic" src="icon/bai.png" alt=""> ${m.nbai} bài học</span><span class="nhan n-mo"><img class="ic" src="icon/de.png" alt=""> ${m.nde} đề ôn luyện</span></small></a>`).join('')}</div>`;
 }
